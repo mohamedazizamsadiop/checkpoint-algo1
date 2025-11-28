@@ -1,0 +1,27 @@
+ALGORITHM algorithm_sentence
+VAR
+    letters: STRING:
+    count: INTEGER:= 0
+    word_count: INTEGER:= 1
+    vowel_count: INTEGER:= 0
+    i: INTEGER:= 1
+BEGIN
+    WRITE "Enter a sentence: "
+    READ letters
+
+    WHILE i <= LENGTH(letters) DO
+        IF letters[i] = ' ' THEN
+            word_count := word_count + 1
+        END_IF
+
+        IF letters[i] = 'a' OR letters[i] = 'e' OR letters[i] = 'i' OR letters[i] = 'o' OR letters[i] = 'u' OR
+           letters[i] = 'A' OR letters[i] = 'E' OR letters[i] = 'I' OR letters[i] = 'O' OR letters[i] = 'U' THEN
+            vowel_count := vowel_count + 1
+        END_IF
+
+        i := i + 1
+    END_WHILE
+
+    WRITE "Number of words: ", word_count
+    WRITE "Number of vowels: ", vowel_count
+END
